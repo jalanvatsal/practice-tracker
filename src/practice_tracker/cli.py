@@ -1,7 +1,9 @@
 import argparse
+import subprocess
 from enum import Enum
+from pathlib import Path
 
-from .database import initialize_database, create_session, get_sessions
+from .database import initialize_database, create_session
 
 class VALID_FOCUSES(Enum):
     WAVING = "Waving"
@@ -12,46 +14,50 @@ class VALID_FOCUSES(Enum):
     MUSICALITY = "Musicality"
     FREESTYLE = "Freestyle"    
 
-parser = argparse.ArgumentParser(description="Track your practice.")
-subparsers = parser.add_subparsers(
-    dest="command",
-    required=True
-)
+def main():
+    parser = argparse.ArgumentParser(description="Track your practice.")
+    subparsers = parser.add_subparsers(
+        dest="command",
+        required=True
+    )
 
-# Log Subcommand
-log_parser = subparsers.add_parser("log", help="log a new practice session")
+    # Log Subcommand
+    log_parser = subparsers.add_parser("log", help="log a new practice session")
 
-log_parser.add_argument(
-    "--minutes", "-m",
-    help="minutes spent practicing",
-    type=int,
-    required=True
-)
+    log_parser.add_argument(
+        "--minutes", "-m",
+        help="minutes spent practicing",
+        type=int,
+        required=True
+    )
 
-log_parser.add_argument(
-    "--focus", "-f",
-    help="specific focus for practice session",
-    type=str.title,
-    choices=[focus.value for focus in VALID_FOCUSES],
-    required=True
-)
+    log_parser.add_argument(
+        "--focus", "-f",
+        help="specific focus for practice session",
+        type=str.title,
+        choices=[focus.value for focus in VALID_FOCUSES],
+        required=True
+    )
 
-# History Subcommand
-history_parser = subparsers.add_parser("history", help="view logged practice sessions")
+    # History Subcommand
+    history_parser = subparsers.add_parser("history", help="view logged practice sessions")
 
-args = parser.parse_args()
+    args = parser.parse_args()
 
-initialize_database()
+    initialize_database()
 
-if args.command == "log":
-    create_session(args.minutes, args.focus)
-    print(f"You practiced {args.focus} for {args.minutes} minutes!")
+    if args.command == "log":
+        create_session(args.minutes, args.focus)
+        print(f"You practiced {args.focus} for {args.minutes} minutes!")
 
-elif args.command == "history":
-    sessions = get_sessions()
+    elif args.command == "history":
+        dashboard_path = Path(__file__).with_name("dashboard.py")
 
-    if not sessions:
-        print("No practice sessions have been logged yet.")
-    else:
-        print(sessions)
+        if dashboard_path.exists():
+            print("Launching the practice tracker dashboard...")
+            subprocess.run(["streamlit", "run", str(dashboard_path)])
+        else:
+            print("Please ensure 'dashboard.py' exists in the same directory.")
 
+if __name__ == "__main__":
+    main()

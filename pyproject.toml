@@ -7,10 +7,13 @@ authors = [
     { name = "Vatsal Jalan", email = "jalanvatsal@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "plotly>=7.2.0",
+    "streamlit>=1.68.0",
+]
 
 [project.scripts]
-practice-tracker = "practice_tracker:main"
+practice-tracker = "practice_tracker.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.4,<0.14.0"]

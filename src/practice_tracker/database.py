@@ -68,7 +68,7 @@ def get_sessions() -> list[tuple]:
 
     try:
         cur = con.cursor()
-        recent_sessions = _read_sessions(cur)
-        return recent_sessions
+        all_sessions = _read_sessions(cur)
+        return all_sessions
     finally:
         con.close()
