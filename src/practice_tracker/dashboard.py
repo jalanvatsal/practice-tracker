@@ -4,7 +4,9 @@ import plotly.graph_objects as go
 
 from pathlib import Path
 from practice_tracker.database import get_sessions
-from practice_tracker.analytics import get_practice_time_by_focus
+from practice_tracker.analytics import get_practice_time_by_focus, get_weekly_practice_time
+
+MIN_WEEKLY_PRACTICE_TIME = 420 # minutes
 
 # Page configuration
 st.set_page_config(
@@ -18,26 +20,61 @@ st.set_page_config(
 st.markdown("""
 <style>
     .stApp {
-        background-color: #14250d;
+        background:
+            radial-gradient(
+                ellipse at 15% 15%,
+                rgba(49, 79, 117, 0.25),
+                transparent 48%
+            ),
+            radial-gradient(
+                ellipse at 85% 75%,
+                rgba(38, 91, 91, 0.18),
+                transparent 45%
+            ),
+            radial-gradient(
+                ellipse at 50% 100%,
+                rgba(48, 42, 91, 0.16),
+                transparent 50%
+            ),
+            #080C17;
+        background-attachment: fixed;
     }
 
     .block-container {
         max-width: 1100px;
         padding-top: 3rem;
+        position: relative;
+        z-index: 1;
     }
 
     h1 {
-        color: #E5EDE5;
+        color: #E5EAF4;
         letter-spacing: -1px;
     }
 
     [data-testid="stDataFrame"] {
-        border: 1px solid #29382B;
-        border-radius: 8px;
+        border: 1px solid rgba(147, 170, 195, 0.16);
+        border-radius: 10px;
     }
 
     hr {
-        border-color: #29382B;
+        border-color: rgba(147, 170, 195, 0.18);
+    }
+
+    .stApp::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+            radial-gradient(1px 1px at 8% 18%, rgba(220,230,255,0.8) 50%, transparent 100%),
+            radial-gradient(1px 1px at 22% 62%, rgba(180,210,230,0.6) 50%, transparent 100%),
+            radial-gradient(2px 2px at 38% 28%, rgba(220,230,255,0.5) 50%, transparent 100%),
+            radial-gradient(1px 1px at 55% 82%, rgba(220,230,255,0.6) 50%, transparent 100%),
+            radial-gradient(1px 1px at 73% 16%, rgba(180,210,230,0.7) 50%, transparent 100%),
+            radial-gradient(2px 2px at 89% 55%, rgba(220,230,255,0.5) 50%, transparent 100%);
+        opacity: 0.7;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -59,7 +96,7 @@ else:
     display_df = df[["Date", "Minutes", "Focus"]].copy()
     display_df["Date"] = pd.to_datetime(display_df["Date"]).dt.strftime("%b %d, %Y · %-I:%M %p")
 
-    st.subheader("History")
+    st.subheader("Lab Entries")
     st.dataframe(
         display_df,
         width="stretch",
@@ -78,9 +115,9 @@ else:
         r=minutes,
         theta=focuses,
         fill='toself',
-        fillcolor="rgba(140, 207, 145, 0.25)",
+        fillcolor="rgba(101, 185, 170, 0.22)",
         line=dict(
-            color="#8CCF91",
+            color="#65B9AA",
             width=2
         ),
     ))
@@ -104,8 +141,8 @@ else:
     st.plotly_chart(fig, use_container_width=True)
 
     # Practice Intensity Heatmap
-    st.subheader("Heatmap of Daily Practice")
-    st.caption("Your daily practice over the last 30 days")
+    st.subheader("Activity Heatmap")
+    st.caption("Your recent consistency")
 
     today = pd.Timestamp.today().normalize()
     start_date = today - pd.Timedelta(days=29)
@@ -141,10 +178,10 @@ else:
         y=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         customdata=hover_dates,
         colorscale=[
-            [0.0, "#1B2A1B"],
-            [0.2, "#24532D"],
-            [0.5, "#328F46"],
-            [1.0, "#75E085"]
+            [0.0, "#172231"],
+            [0.2, "#244052"],
+            [0.5, "#397C83"],
+            [1.0, "#8BD8C0"]
         ],
         zmin=0,
         zmax=max(int(daily_minutes.max()), 1),
@@ -178,3 +215,16 @@ else:
         )
     )
     st.plotly_chart(fig, use_container_width=True)
+
+    weekly_minutes = get_weekly_practice_time()
+    if weekly_minutes <= MIN_WEEKLY_PRACTICE_TIME:
+        st.warning(
+            f"Neo Upgrades Needed: {weekly_minutes}/{MIN_WEEKLY_PRACTICE_TIME} minutes. "
+            "Back to training!",
+            icon="⚠️",
+        )
+    else:
+        st.success(
+            f"Weekly Upgrades achieved! "
+            f"{weekly_minutes}/{MIN_WEEKLY_PRACTICE_TIME} minutes."
+        )
