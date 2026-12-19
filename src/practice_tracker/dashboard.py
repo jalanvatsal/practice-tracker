@@ -4,7 +4,13 @@ import plotly.graph_objects as go
 
 from pathlib import Path
 from practice_tracker.database import get_sessions
-from practice_tracker.analytics import get_practice_time_by_focus, get_weekly_practice_time
+from practice_tracker.analytics import (
+    get_practice_time_by_focus, 
+    get_weekly_practice_time, 
+    get_lifetime_practice_time, 
+    get_total_sessions,
+    get_average_session_duration,
+)
 
 MIN_WEEKLY_PRACTICE_TIME = 420 # minutes
 
@@ -83,6 +89,124 @@ st.markdown("""
 # Dashboard header
 st.title("Neo's Lab")
 st.caption("Practice Logging Utility")
+
+# Lifetime metrics
+lifetime_hours = get_lifetime_practice_time()
+total_sessions = get_total_sessions()
+average_session_duration = get_average_session_duration()
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.markdown(
+        f"""
+        <div style="
+            background: rgba(101, 185, 170, 0.045);
+            border: 1px solid rgba(147, 170, 195, 0.14);
+            border-radius: 12px;
+            padding: 22px 26px;
+        ">
+            <div style="
+                color: #91A4B9;
+                font-size: 11px;
+                letter-spacing: 1.8px;
+                font-weight: 600;
+            ">
+                LIFETIME LAB HOURS
+            </div>
+            <div style="
+                color: #E5EAF4;
+                font-size: 38px;
+                font-weight: 600;
+                letter-spacing: -1.5px;
+                margin-top: 8px;
+            ">
+                {lifetime_hours}
+                <span style="
+                    color: #65B9AA;
+                    font-size: 18px;
+                    font-weight: 500;
+                    letter-spacing: 0;
+                ">hours</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+with col2:
+    st.markdown(
+        f"""
+        <div style="
+            background: rgba(101, 185, 170, 0.045);
+            border: 1px solid rgba(147, 170, 195, 0.14);
+            border-radius: 12px;
+            padding: 22px 26px;
+        ">
+            <div style="
+                color: #91A4B9;
+                font-size: 11px;
+                letter-spacing: 1.8px;
+                font-weight: 600;
+            ">
+                TOTAL LAB SESSIONS
+            </div>
+            <div style="
+                color: #E5EAF4;
+                font-size: 38px;
+                font-weight: 600;
+                letter-spacing: -1.5px;
+                margin-top: 8px;
+            ">
+                {total_sessions}
+                <span style="
+                    color: #65B9AA;
+                    font-size: 18px;
+                    font-weight: 500;
+                    letter-spacing: 0;
+                ">sessions</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+with col3:
+    st.markdown(
+        f"""
+        <div style="
+            background: rgba(101, 185, 170, 0.045);
+            border: 1px solid rgba(147, 170, 195, 0.14);
+            border-radius: 12px;
+            padding: 22px 26px;
+        ">
+            <div style="
+                color: #91A4B9;
+                font-size: 11px;
+                letter-spacing: 1.8px;
+                font-weight: 600;
+            ">
+                AVG. LAB DURATION
+            </div>
+            <div style="
+                color: #E5EAF4;
+                font-size: 38px;
+                font-weight: 600;
+                letter-spacing: -1.5px;
+                margin-top: 8px;
+            ">
+                {average_session_duration}
+                <span style="
+                    color: #65B9AA;
+                    font-size: 18px;
+                    font-weight: 500;
+                    letter-spacing: 0;
+                ">min</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 st.divider()
 

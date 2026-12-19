@@ -2,6 +2,23 @@ import pandas as pd
 from collections import defaultdict
 from .database import get_sessions
 
+
+def get_lifetime_practice_time() -> float:
+    """Return total lifetime practice hours."""
+
+    sessions = get_sessions()
+    total_minutes = sum(session[2] for session in sessions)
+
+    return round(total_minutes / 60, 1)
+
+
+def get_total_sessions() -> int:
+    """Return total number of practice sessions recorded."""
+
+    sessions = get_sessions()
+    return len(sessions)
+
+
 def get_practice_time_by_focus() -> dict[str, int]:
     """Calculate total practice minutes for each focus."""
     sessions = get_sessions()
@@ -13,6 +30,7 @@ def get_practice_time_by_focus() -> dict[str, int]:
         practice_time[focus] += minutes
 
     return dict(practice_time)
+
 
 def get_weekly_practice_time() -> int:
     """Return total practiced minutes this calendar week."""
@@ -27,3 +45,12 @@ def get_weekly_practice_time() -> int:
         if start_of_week <= pd.Timestamp(session[1]) <= today
     )
     return total_minutes
+
+
+def get_average_session_duration() -> float:
+    """Return the average duration of a practice session in minutes."""
+    sessions = get_sessions()
+
+    total_minutes = sum(session[2] for session in sessions)
+
+    return round(total_minutes / len(sessions), 1)
