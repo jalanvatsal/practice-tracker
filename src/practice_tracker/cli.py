@@ -39,8 +39,8 @@ def main():
         required=True
     )
 
-    # History Subcommand
-    history_parser = subparsers.add_parser("history", help="view logged practice sessions")
+    # start Subcommand
+    start_parser = subparsers.add_parser("start", help="view diagnostics and analytics dashboard")
 
     args = parser.parse_args()
 
@@ -50,7 +50,7 @@ def main():
         create_session(args.minutes, args.focus)
         print(f"You practiced {args.focus} for {args.minutes} minutes!")
 
-    elif args.command == "history":
+    elif args.command == "start":
         dashboard_path = Path(__file__).with_name("dashboard.py")
 
         if dashboard_path.exists():

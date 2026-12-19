@@ -82,131 +82,192 @@ st.markdown("""
             radial-gradient(2px 2px at 89% 55%, rgba(220,230,255,0.5) 50%, transparent 100%);
         opacity: 0.7;
     }
+            
+    @keyframes reveal {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .st-key-lab_header,
+    .st-key-lab_metrics,
+    .st-key-lab_entries,
+    .st-key-radar_chart,
+    .st-key-activity_heatmap,
+    .st-key-weekly_goal {
+        animation: reveal 1.8s ease-out both;
+    }
+
+    .st-key-lab_header {
+        animation-delay: 0.05s;
+    }
+
+    .st-key-lab_metrics {
+        animation-delay: 0.20s;
+    }
+
+    .st-key-lab_entries {
+        animation-delay: 0.50s;
+    }
+            
+    .st-key-radar_chart {
+        animation: reveal 2s ease-out both;
+        animation-delay: 1.00s;
+    }
+
+    .st-key-activity_heatmap {
+        animation: reveal 2s ease-out both;
+        animation-delay: 1.30s;
+    }
+            
+    .st-key-weekly_goal {
+        animation-delay: 1.70s;
+    }
 </style>
 """, unsafe_allow_html=True)
 
 
 # Dashboard header
-st.title("Neo's Lab")
-st.caption("Practice Logging Utility")
+with st.container(key="lab_header"):
+    st.markdown("""
+        <h1 style="
+            color: #E5EAF4;
+            margin-bottom: 0;
+        ">
+            Neo's Lab
+        </h1>
+        <p style="
+            color: #91A4B9;
+            margin-top: 4px;
+            margin-bottom: 0;
+        ">
+            Practice Logging Utility
+        </p>
+    """, unsafe_allow_html=True)
 
 # Lifetime metrics
 lifetime_hours = get_lifetime_practice_time()
 total_sessions = get_total_sessions()
 average_session_duration = get_average_session_duration()
 
-col1, col2, col3 = st.columns(3)
+with st.container(key="lab_metrics"):
+    col1, col2, col3 = st.columns(3)
 
-with col1:
-    st.markdown(
-        f"""
-        <div style="
-            background: rgba(101, 185, 170, 0.045);
-            border: 1px solid rgba(147, 170, 195, 0.14);
-            border-radius: 12px;
-            padding: 22px 26px;
-        ">
-            <div style="
-                color: #91A4B9;
-                font-size: 11px;
-                letter-spacing: 1.8px;
-                font-weight: 600;
+    with col1:
+        st.markdown(
+            f"""
+            <div class="reveal reveal-card-1" style="
+                background: rgba(101, 185, 170, 0.045);
+                border: 1px solid rgba(147, 170, 195, 0.14);
+                border-radius: 12px;
+                padding: 22px 26px;
             ">
-                LIFETIME LAB HOURS
+                <div style="
+                    color: #91A4B9;
+                    font-size: 11px;
+                    letter-spacing: 1.8px;
+                    font-weight: 600;
+                ">
+                    LIFETIME LAB HOURS
+                </div>
+                <div style="
+                    color: #E5EAF4;
+                    font-size: 38px;
+                    font-weight: 600;
+                    letter-spacing: -1.5px;
+                    margin-top: 8px;
+                ">
+                    {lifetime_hours}
+                    <span style="
+                        color: #65B9AA;
+                        font-size: 18px;
+                        font-weight: 500;
+                        letter-spacing: 0;
+                    ">hours</span>
+                </div>
             </div>
-            <div style="
-                color: #E5EAF4;
-                font-size: 38px;
-                font-weight: 600;
-                letter-spacing: -1.5px;
-                margin-top: 8px;
-            ">
-                {lifetime_hours}
-                <span style="
-                    color: #65B9AA;
-                    font-size: 18px;
-                    font-weight: 500;
-                    letter-spacing: 0;
-                ">hours</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+            """,
+            unsafe_allow_html=True
+        )
 
-with col2:
-    st.markdown(
-        f"""
-        <div style="
-            background: rgba(101, 185, 170, 0.045);
-            border: 1px solid rgba(147, 170, 195, 0.14);
-            border-radius: 12px;
-            padding: 22px 26px;
-        ">
-            <div style="
-                color: #91A4B9;
-                font-size: 11px;
-                letter-spacing: 1.8px;
-                font-weight: 600;
+    with col2:
+        st.markdown(
+            f"""
+            <div class="reveal reveal-card-2" style="
+                background: rgba(101, 185, 170, 0.045);
+                border: 1px solid rgba(147, 170, 195, 0.14);
+                border-radius: 12px;
+                padding: 22px 26px;
             ">
-                TOTAL LAB SESSIONS
+                <div style="
+                    color: #91A4B9;
+                    font-size: 11px;
+                    letter-spacing: 1.8px;
+                    font-weight: 600;
+                ">
+                    TOTAL LAB SESSIONS
+                </div>
+                <div style="
+                    color: #E5EAF4;
+                    font-size: 38px;
+                    font-weight: 600;
+                    letter-spacing: -1.5px;
+                    margin-top: 8px;
+                ">
+                    {total_sessions}
+                    <span style="
+                        color: #65B9AA;
+                        font-size: 18px;
+                        font-weight: 500;
+                        letter-spacing: 0;
+                    ">sessions</span>
+                </div>
             </div>
-            <div style="
-                color: #E5EAF4;
-                font-size: 38px;
-                font-weight: 600;
-                letter-spacing: -1.5px;
-                margin-top: 8px;
-            ">
-                {total_sessions}
-                <span style="
-                    color: #65B9AA;
-                    font-size: 18px;
-                    font-weight: 500;
-                    letter-spacing: 0;
-                ">sessions</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+            """,
+            unsafe_allow_html=True
+        )
 
-with col3:
-    st.markdown(
-        f"""
-        <div style="
-            background: rgba(101, 185, 170, 0.045);
-            border: 1px solid rgba(147, 170, 195, 0.14);
-            border-radius: 12px;
-            padding: 22px 26px;
-        ">
-            <div style="
-                color: #91A4B9;
-                font-size: 11px;
-                letter-spacing: 1.8px;
-                font-weight: 600;
+    with col3:
+        st.markdown(
+            f"""
+            <div class="reveal reveal-card-3" style="
+                background: rgba(101, 185, 170, 0.045);
+                border: 1px solid rgba(147, 170, 195, 0.14);
+                border-radius: 12px;
+                padding: 22px 26px;
             ">
-                AVG. LAB DURATION
+                <div style="
+                    color: #91A4B9;
+                    font-size: 11px;
+                    letter-spacing: 1.8px;
+                    font-weight: 600;
+                ">
+                    AVG. LAB DURATION
+                </div>
+                <div style="
+                    color: #E5EAF4;
+                    font-size: 38px;
+                    font-weight: 600;
+                    letter-spacing: -1.5px;
+                    margin-top: 8px;
+                ">
+                    {average_session_duration}
+                    <span style="
+                        color: #65B9AA;
+                        font-size: 18px;
+                        font-weight: 500;
+                        letter-spacing: 0;
+                    ">min</span>
+                </div>
             </div>
-            <div style="
-                color: #E5EAF4;
-                font-size: 38px;
-                font-weight: 600;
-                letter-spacing: -1.5px;
-                margin-top: 8px;
-            ">
-                {average_session_duration}
-                <span style="
-                    color: #65B9AA;
-                    font-size: 18px;
-                    font-weight: 500;
-                    letter-spacing: 0;
-                ">min</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+            """,
+            unsafe_allow_html=True
+        )
 
 st.divider()
 
@@ -220,135 +281,140 @@ else:
     display_df = df[["Date", "Minutes", "Focus"]].copy()
     display_df["Date"] = pd.to_datetime(display_df["Date"]).dt.strftime("%b %d, %Y · %-I:%M %p")
 
-    st.subheader("Lab Entries")
-    st.dataframe(
-        display_df,
-        width="stretch",
-        hide_index=True,
-    )
+    with st.container(key="lab_entries"):
+        st.subheader("Lab Entries")
+        st.dataframe(
+            display_df,
+            width="stretch",
+            hide_index=True,
+        )
 
     # Practice Distribution Chart
-    st.subheader("Practice Distribution")
+    with st.container(key="radar_chart"):
+        st.subheader("Practice Distribution")
 
-    focus_data = get_practice_time_by_focus()
-    focuses = list(focus_data.keys())
-    minutes = list(focus_data.values())
+        focus_data = get_practice_time_by_focus()
+        focuses = list(focus_data.keys())
+        minutes = list(focus_data.values())
 
-    fig = go.Figure()
-    fig.add_trace(go.Scatterpolar(
-        r=minutes,
-        theta=focuses,
-        fill='toself',
-        fillcolor="rgba(101, 185, 170, 0.22)",
-        line=dict(
-            color="#65B9AA",
-            width=2
-        ),
-    ))
-
-    fig.update_layout(
-        polar=dict(
-            radialaxis=dict(
-                visible=True,
-                gridcolor="#52647D"
+        fig = go.Figure()
+        fig.add_trace(go.Scatterpolar(
+            r=minutes,
+            theta=focuses,
+            fill='toself',
+            fillcolor="rgba(101, 185, 170, 0.22)",
+            line=dict(
+                color="#65B9AA",
+                width=2
             ),
-            angularaxis=dict(
-                gridcolor="#52647D"
+        ))
+
+        fig.update_layout(
+            polar=dict(
+                radialaxis=dict(
+                    visible=True,
+                    gridcolor="#52647D"
+                ),
+                angularaxis=dict(
+                    gridcolor="#52647D"
+                ),
+                bgcolor="rgba(0,0,0,0)"
             ),
-            bgcolor="rgba(0,0,0,0)"
-        ),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#E5EDE5"),
-        showlegend=False
-    )
-    st.plotly_chart(fig, use_container_width=True)
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(color="#E5EDE5"),
+            showlegend=False
+        )
+        st.plotly_chart(fig, use_container_width=True)
 
     # Practice Intensity Heatmap
-    st.subheader("Activity Heatmap")
-    st.caption("Your recent consistency")
+    with st.container(key="activity_heatmap"):
+        st.subheader("Activity Heatmap")
+        st.caption("Your recent consistency")
 
-    today = pd.Timestamp.today().normalize()
-    start_date = today - pd.Timedelta(days=29)
+        today = pd.Timestamp.today().normalize()
+        start_date = today - pd.Timedelta(days=29)
 
-    # Aggregate total practice minutes per day
-    daily_minutes = (
-        df.assign(Date=df["Date"].dt.normalize())
-        .groupby("Date")["Minutes"]
-        .sum()
-    )
-
-    # Generate the 30-day date range
-    dates = pd.date_range(start_date, today)
-
-    # Arrange dates into calendar weeks (7 rows)
-    grid_start = start_date - pd.Timedelta(days=start_date.dayofweek)
-    num_weeks = ((today - grid_start).days // 7) + 1
-
-    z = [[None for _ in range(num_weeks)] for _ in range(7)]
-    hover_dates = [["" for _ in range(num_weeks)] for _ in range(7)]
-
-    for date in dates:
-        week = (date - grid_start).days // 7
-        weekday = date.dayofweek
-
-        z[weekday][week] = int(daily_minutes.get(date, 0))
-        hover_dates[weekday][week] = date.strftime("%b %d, %Y")
-
-    # Plot heatmap
-    fig = go.Figure(go.Heatmap(
-        z=z,
-        x=list(range(num_weeks)),
-        y=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-        customdata=hover_dates,
-        colorscale=[
-            [0.0, "#172231"],
-            [0.2, "#244052"],
-            [0.5, "#397C83"],
-            [1.0, "#8BD8C0"]
-        ],
-        zmin=0,
-        zmax=max(int(daily_minutes.max()), 1),
-        showscale=False,
-        xgap=4,
-        ygap=4,
-        hoverongaps=False,
-        hovertemplate="%{customdata}<br>%{z} minutes<extra></extra>"
-    ))
-
-    fig.update_layout(
-        height=190,
-        margin=dict(l=35, r=10, t=10, b=10),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#E5EDE5"),
-        xaxis=dict(
-            showticklabels=False,
-            showgrid=False,
-            zeroline=False,
-            ticks=""
-        ),
-        yaxis=dict(
-            tickmode="array",
-            tickvals=["Mon", "Wed", "Fri", "Sun"],
-            ticktext=["Mon", "Wed", "Fri", "Sun"],
-            autorange="reversed",
-            showgrid=False,
-            zeroline=False,
-            ticks=""
+        # Aggregate total practice minutes per day
+        daily_minutes = (
+            df.assign(Date=df["Date"].dt.normalize())
+            .groupby("Date")["Minutes"]
+            .sum()
         )
-    )
-    st.plotly_chart(fig, use_container_width=True)
 
-    weekly_minutes = get_weekly_practice_time()
-    if weekly_minutes <= MIN_WEEKLY_PRACTICE_TIME:
-        st.warning(
-            f"Neo Upgrades Needed: {weekly_minutes}/{MIN_WEEKLY_PRACTICE_TIME} minutes. "
-            "Back to training!",
-            icon="⚠️",
+        # Generate the 30-day date range
+        dates = pd.date_range(start_date, today)
+
+        # Arrange dates into calendar weeks (7 rows)
+        grid_start = start_date - pd.Timedelta(days=start_date.dayofweek)
+        num_weeks = ((today - grid_start).days // 7) + 1
+
+        z = [[None for _ in range(num_weeks)] for _ in range(7)]
+        hover_dates = [["" for _ in range(num_weeks)] for _ in range(7)]
+
+        for date in dates:
+            week = (date - grid_start).days // 7
+            weekday = date.dayofweek
+
+            z[weekday][week] = int(daily_minutes.get(date, 0))
+            hover_dates[weekday][week] = date.strftime("%b %d, %Y")
+
+        # Plot heatmap
+        fig = go.Figure(go.Heatmap(
+            z=z,
+            x=list(range(num_weeks)),
+            y=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+            customdata=hover_dates,
+            colorscale=[
+                [0.0, "#172231"],
+                [0.2, "#244052"],
+                [0.5, "#397C83"],
+                [1.0, "#8BD8C0"]
+            ],
+            zmin=0,
+            zmax=max(int(daily_minutes.max()), 1),
+            showscale=False,
+            xgap=4,
+            ygap=4,
+            hoverongaps=False,
+            hovertemplate="%{customdata}<br>%{z} minutes<extra></extra>"
+        ))
+
+        fig.update_layout(
+            height=190,
+            margin=dict(l=35, r=10, t=10, b=10),
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(color="#E5EDE5"),
+            xaxis=dict(
+                showticklabels=False,
+                showgrid=False,
+                zeroline=False,
+                ticks=""
+            ),
+            yaxis=dict(
+                tickmode="array",
+                tickvals=["Mon", "Wed", "Fri", "Sun"],
+                ticktext=["Mon", "Wed", "Fri", "Sun"],
+                autorange="reversed",
+                showgrid=False,
+                zeroline=False,
+                ticks=""
+            )
         )
-    else:
-        st.success(
-            f"Weekly Upgrades achieved! "
-            f"{weekly_minutes}/{MIN_WEEKLY_PRACTICE_TIME} minutes."
-        )
+        st.plotly_chart(fig, use_container_width=True)
+
+    # Weekly Goal Check
+    with st.container(key="weekly_goal"):
+        weekly_minutes = get_weekly_practice_time()
+        if weekly_minutes < MIN_WEEKLY_PRACTICE_TIME:
+            st.warning(
+                f"Neo Upgrades Needed: {weekly_minutes}/{MIN_WEEKLY_PRACTICE_TIME} minutes. "
+                "Back to training!",
+                icon="⚠️",
+            )
+        else:
+            st.success(
+                f"Weekly Upgrades achieved! "
+                f"{weekly_minutes}/{MIN_WEEKLY_PRACTICE_TIME} minutes."
+            )
