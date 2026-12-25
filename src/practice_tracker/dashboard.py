@@ -10,6 +10,7 @@ from practice_tracker.analytics import (
     get_lifetime_practice_time, 
     get_total_sessions,
     get_average_session_duration,
+    get_current_streak,
 )
 
 MIN_WEEKLY_PRACTICE_TIME = 420 # minutes
@@ -330,7 +331,32 @@ else:
     # Practice Intensity Heatmap
     with st.container(key="activity_heatmap"):
         st.subheader("Activity Heatmap")
-        st.caption("Your recent consistency")
+
+        col1, col2 = st.columns([3, 1])
+        col1.caption("Your recent consistency")
+
+        current_streak = get_current_streak()
+        with col2:
+            st.markdown(
+                f"""
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
+                    gap: 6px;
+                    padding-top: 8px;
+                    white-space: nowrap;
+                ">
+                    <span style="font-size: 16px;">⛯</span>
+                    <span style="
+                        color: #65B9AA;
+                        font-size: 13px;
+                        font-weight: 600;
+                    ">Current: {current_streak}-day streak!</span>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
         today = pd.Timestamp.today().normalize()
         start_date = today - pd.Timedelta(days=29)
@@ -409,12 +435,12 @@ else:
         weekly_minutes = get_weekly_practice_time()
         if weekly_minutes < MIN_WEEKLY_PRACTICE_TIME:
             st.warning(
-                f"Neo Upgrades Needed: {weekly_minutes}/{MIN_WEEKLY_PRACTICE_TIME} minutes. "
+                f"Weekly Neo Upgrades Needed: {weekly_minutes}/{MIN_WEEKLY_PRACTICE_TIME} minutes achieved. "
                 "Back to training!",
                 icon="⚠️",
             )
         else:
             st.success(
-                f"Weekly Upgrades achieved! "
+                f"Weekly Neo Upgrades achieved! "
                 f"{weekly_minutes}/{MIN_WEEKLY_PRACTICE_TIME} minutes."
             )

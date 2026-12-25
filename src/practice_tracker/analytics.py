@@ -54,3 +54,30 @@ def get_average_session_duration() -> float:
     total_minutes = sum(session[2] for session in sessions)
 
     return round(total_minutes / len(sessions), 1)
+
+
+def get_current_streak() -> int:
+    """Return the current consecutive practice-day streak."""
+    sessions = get_sessions()
+
+    today = pd.Timestamp.now().normalize()
+
+    practice_dates = {
+        pd.Timestamp(session[1]).normalize()
+        for session in sessions
+    }
+
+    most_recent = max(practice_dates)
+
+    # Allow yesterday's practice to count as an active streak.
+    if most_recent < today - pd.Timedelta(days=1):
+        return 0
+
+    streak = 0
+    current_date = most_recent
+
+    while current_date in practice_dates:
+        streak += 1
+        current_date -= pd.Timedelta(days=1)
+
+    return streak
