@@ -8,8 +8,8 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "plotly>=7.2.0",
-    "streamlit>=1.68.0",
+    "fastapi>=0.168.5",
+    "uvicorn>=0.56.0",
 ]
 
 [project.scripts]
@@ -18,3 +18,9 @@ practice-tracker = "practice_tracker.cli:main"
 [build-system]
 requires = ["uv_build>=0.13.4,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "pytest>=9.2.0",
+]
